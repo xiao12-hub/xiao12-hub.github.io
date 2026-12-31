@@ -746,6 +746,7 @@ document.addEventListener("DOMContentLoaded", function () {
           return;
         }
         const currentActive = $tocLink[currentIndex];
+        if (!currentActive) return;
         currentActive.classList.add("active");
 
         setTimeout(() => {
@@ -753,9 +754,9 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 0);
 
         if (isExpand) return;
-        let parent = currentActive.parentNode;
+        let parent = currentActive.parentElement;
 
-        for (; !parent.matches(".toc"); parent = parent.parentNode) {
+        for (; parent && parent !== $cardToc && !parent.matches(".toc"); parent = parent.parentElement) {
           if (parent.matches("li")) parent.classList.add("active");
         }
       }
@@ -784,12 +785,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     rm && rm.hideRightMenu();
 
-    const menuDarkmodeText = $rightMenu.querySelector(".menu-darkmode-text");
-    if (mode === "light") {
-      menuDarkmodeText.textContent = "深色模式";
-    } else {
-      menuDarkmodeText.textContent = "浅色模式";
-    }
+    const menuDarkmodeText = $rightMenu?.querySelector(".menu-darkmode-text");
+    if (menuDarkmodeText) menuDarkmodeText.textContent = mode === "light" ? "深色模式" : "浅色模式";
 
     if (!GLOBAL_CONFIG_SITE.isPost) {
       const root = document.querySelector(":root");
@@ -845,7 +842,7 @@ document.addEventListener("DOMContentLoaded", function () {
         activateLightMode();
         GLOBAL_CONFIG.Snackbar !== undefined && anzhiyu.snackbarShow(GLOBAL_CONFIG.Snackbar.night_to_day);
       }
-      saveToLocal.set("theme", willChangeMode, 2);
+      saveToLocal.set("theme", willChangeMode, 365);
       handleThemeChange(willChangeMode);
     },
     "rightside-config": item => {
@@ -1115,7 +1112,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const lazyloadImg = () => {
     window.lazyLoadInstance = new LazyLoad({
       elements_selector: "img",
-      threshold: 0,
+      threshold: 350,
       data_src: "lazy-src",
     });
   };
@@ -1449,14 +1446,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 监听nav是否被其他音频暂停⏸️
   const listenNavMusicPause = function () {
+    const started = Date.now();
     const timer = setInterval(() => {
+      if (Date.now() - started > 20000) return clearInterval(timer);
       if (navMusicEl && navMusicEl.querySelector("#nav-music meting-js").aplayer) {
         clearInterval(timer);
         let msgPlay = '<i class="anzhiyufont anzhiyu-icon-play"></i><span>播放音乐</span>';
         let msgPause = '<i class="anzhiyufont anzhiyu-icon-pause"></i><span>暂停音乐</span>';
         navMusicEl.querySelector("#nav-music meting-js").aplayer.on("pause", function () {
           navMusicEl.classList.remove("playing");
-          document.getElementById("menu-music-toggle").innerHTML = msgPlay;
+          if (document.getElementById("menu-music-toggle")) document.getElementById("menu-music-toggle").innerHTML = msgPlay;
           document.getElementById("nav-music-hoverTips").innerHTML = "音乐已暂停";
           document.querySelector("#consoleMusic").classList.remove("on");
           anzhiyu_musicPlaying = false;
@@ -1464,13 +1463,13 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         navMusicEl.querySelector("#nav-music meting-js").aplayer.on("play", function () {
           navMusicEl.classList.add("playing");
-          document.getElementById("menu-music-toggle").innerHTML = msgPause;
+          if (document.getElementById("menu-music-toggle")) document.getElementById("menu-music-toggle").innerHTML = msgPause;
           document.querySelector("#consoleMusic").classList.add("on");
           anzhiyu_musicPlaying = true;
           // navMusicEl.classList.add("stretch");
         });
       }
-    }, 16);
+    }, 200);
   };
 
   // 开发者工具键盘监听
@@ -1706,14 +1705,14 @@ document.addEventListener("DOMContentLoaded", function () {
     clickFnOfSubMenu();
     GLOBAL_CONFIG.islazyload && lazyloadImg();
     GLOBAL_CONFIG.copyright !== undefined && addCopyright();
-    GLOBAL_CONFIG.navMusic && listenNavMusicPause();
+    if (GLOBAL_CONFIG.navMusic) window.bindNavMusic = listenNavMusicPause;
     if (GLOBAL_CONFIG.shortcutKey && document.getElementById("consoleKeyboard")) {
       localStorage.setItem("keyboardToggle", "true");
       document.getElementById("consoleKeyboard").classList.add("on");
       anzhiyu_keyboard = true;
       executeShortcutKeyFunction();
     }
-    if (GLOBAL_CONFIG.autoDarkmode) {
+    if (GLOBAL_CONFIG.autoDarkmode && !window.mobileDarkDefault) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
         if (saveToLocal.get("theme") !== undefined) return;
         e.matches ? handleThemeChange("dark") : handleThemeChange("light");
