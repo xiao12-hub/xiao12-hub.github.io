@@ -46,5 +46,87 @@ img[src^="/img/skills/"] { filter:brightness(0) invert(1); }
   filter: brightness(.53) !important;
 }
 #page-header.post-bg:has(#post-top-bg[src^="/img/posts/campus/"]) #post-info {
-  text-shadow: 0 1px 5px #101828aa;
+  text-shadow: 0 1px 6px rgba(10, 15, 28, 0.72);
+}
+
+/* Mobile post header gradient overlay + subtle background blur so nav and title stay crisp on any cover. */
+@media (max-width: 768px) {
+  #page-header.post-bg #post-top-bg {
+    filter: blur(4px) brightness(.48) !important;
+    transform: scale(1.06);
+  }
+  #page-header.post-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 15, 25, 0.56) 0%, rgba(11, 15, 25, 0.36) 48%, rgba(11, 15, 25, 0.72) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  #page-header.post-bg #nav,
+  #page-header.post-bg #post-info {
+    z-index: 3;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  }
+  #category-bar .catalog-list-item a {
+    padding: 0.1rem 0.42rem !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Refined inline code styling for both light and dark modes (fixes low-contrast white-on-yellow in dark mode). */
+#article-container code:not(pre code) {
+  background: rgba(66, 90, 239, 0.09) !important;
+  color: #2c46c9 !important;
+  border: 1px solid rgba(66, 90, 239, 0.16);
+  box-shadow: none !important;
+  padding: 0.12rem 0.38rem !important;
+  margin: 0 0.18rem !important;
+  border-radius: 5px;
+  font-size: 0.88em;
+  line-height: 1.5 !important;
+  word-break: break-word;
+}
+html[data-theme="dark"] #article-container code:not(pre code) {
+  background: rgba(242, 185, 75, 0.16) !important;
+  color: #f8d47c !important;
+  border-color: rgba(242, 185, 75, 0.28);
+}
+
+/* High-contrast active category pill in dark mode + smooth right fade when horizontally scrolling. */
+html[data-theme="dark"] #category-bar .catalog-list-item.select a,
+html[data-theme="dark"] #category-bar .catalog-list-item.selected a,
+html[data-theme="dark"] #category-bar .catalog-list-item:hover a {
+  color: #15171c !important;
+  font-weight: 700;
+}
+#catalog-list {
+  -webkit-mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 92%, transparent 100%);
+}
+
+/* Subtle separation for light-background chart covers and gentler glare in dark mode. */
+#recent-posts .recent-post-item .post_cover {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+html[data-theme="dark"] #recent-posts .recent-post-item .post_cover {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+html[data-theme="dark"] #recent-posts .recent-post-item .post_cover img[src^="/img/posts/campus/"] {
+  filter: brightness(0.88) contrast(0.96);
+}
+
+/* Better Chinese title balancing and prevent single-character wrap in author sidebar subtitle. */
+#recent-posts .recent-post-item .article-title,
+#post-info .post-title {
+  text-wrap: balance;
+}
+#aside-content .card-info .author-info__desc {
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  #recent-posts .recent-post-item .article-meta-wrap {
+    gap: 8px;
+  }
 }
