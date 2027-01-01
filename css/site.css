@@ -25,20 +25,18 @@ img[src^="/img/skills/"] { filter:brightness(0) invert(1); }
 #sidebar .xiao-links {display:flex; gap:10px; margin:12px 0}
 #sidebar .xiao-links a {flex:1; text-align:center; background:var(--anzhiyu-secondbg); padding:9px 0; border-radius:10px; font-size:14px}
 .xiao-links i {margin-right:6px}
-#anMusicFallback {width:min(88vw,760px); margin:clamp(45px,14vh,160px) auto 0; display:flex; align-items:center; gap:5%; border-radius:22px; overflow:hidden; background:#211d1d; color:#fff;}
-#anMusicFallback img {width:46%; height:360px; object-fit:cover; margin:0}
-#anMusicFallback h1 {color:white; margin:8px 0; font-size:clamp(24px,3vw,40px)}
-#anMusicFallback small {letter-spacing:.16em;color:#ecbf91}
-#anMusicFallback p {color:#ede0d2; margin:0 0 22px}
-#anMusicFallback a {display:inline-block; background:#ffd6a9; color:#20170c; padding:9px 19px; border-radius:40px; font-weight:bold}
-#playlist-status {display:block; color:#cbc4c3; font-size:13px; margin-top:14px}
-#anMusic-page.playlist-ready #anMusicFallback,
-#anMusic-page:not(.playlist-ready) #anMusicBtnGetSong,
-#anMusic-page:not(.playlist-ready) #anMusicSwitching {display:none}
-#anMusic-page:not(.playlist-ready) #anMusicRefreshBtn {bottom:30px;right:22px}
-@media(max-width:768px){
-  #anMusicFallback {flex-direction:column; margin-top:1.5rem}
-  #anMusicFallback img {width:100%;height:28vh}
-  #anMusicFallback .playlist-copy {padding:20px;text-align:center}
-  #anMusic-page.playlist-ready #anMusicSwitching {right:140px;bottom:150px}
+#qq-room {width:100%; min-width:0; margin:auto; color:#fff}
+#qq-room .qq-intro {display:flex;align-items:center;gap:24px;background:#231e1c;border-radius:20px;overflow:hidden}
+#qq-room img {width:190px;height:132px;object-fit:cover;margin:0}
+#qq-room small {color:#ecbf91;letter-spacing:.14em}
+#qq-room h1 {font-size:26px;line-height:1.4;color:white;margin:2px 0}
+#qq-room p {color:#ede0d2;margin:0}
+#qq-room #qq-open {display:inline-block;background:#ffd6a9;color:#20170c;padding:9px 19px;border-radius:40px;font-weight:bold;margin:0 26px 0 auto}
+#qq-room .qq-hint {font-size:13px;color:#d1c9c5;margin:12px 0}
+#qq-embed iframe {display:block;width:100%;height:calc(100vh - 280px);min-height:480px;background:#fff;border:none;border-radius:16px}
+@media(max-width:1079px),(pointer:coarse) {
+  #qq-room {width:min(88vw,480px);margin:5vh auto;text-align:center}
+  #qq-room .qq-intro {flex-direction:column;gap:18px}
+  #qq-room img {width:100%;height:clamp(130px,29vh,270px)}
+  #qq-room #qq-open {margin:0 auto 26px}
 }

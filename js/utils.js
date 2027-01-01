@@ -645,6 +645,12 @@ const anzhiyu = {
   },
   //切换音乐播放状态
   musicToggle: function (changePaly = true) {
+    if (!GLOBAL_CONFIG.navMusic) {
+      if (location.pathname === "/music/") document.getElementById("qq-open")?.click();
+      else if (window.pjax) window.pjax.loadUrl("/music/");
+      else location.assign("/music/");
+      return;
+    }
     if (!document.querySelector("#nav-music meting-js")?.aplayer) {
       if (window.waitingForPlayer) return;
       window.waitingForPlayer = true;
@@ -761,134 +767,24 @@ const anzhiyu = {
   hideLoading: function () {
     document.getElementById("loading-box").classList.add("loaded");
   },
-  // 音乐背景与播放器事件
-  changeMusicBg: function () {
-    const cover = document.querySelector("#anMusic-page .aplayer-pic");
-    const background = document.getElementById("an_music_bg");
-    if (cover && background) background.style.backgroundImage = cover.style.backgroundImage;
-  },
-  // Music page and navbar share one source of truth.
+  // QQ Music serves a separate mobile page that can be blank inside an iframe.
   getCustomPlayList: function () {
-    const panel = document.getElementById("anMusic-page");
-    if (!panel) return;
-    const nav = document.querySelector("#nav-music meting-js");
-    const host = panel.querySelector("#anMusic-page-meting");
-    const status = panel.querySelector("#playlist-status");
-    panel.querySelector("#anMusicRefreshBtn").onclick = () => location.reload();
-    if (!nav || host.firstElementChild) return;
-    const player = document.createElement("meting-js");
-    for (const key of ["id", "server", "type", "mutex", "preload", "theme", "volume"]) {
-      if (nav.hasAttribute(key)) player.setAttribute(key, nav.getAttribute(key));
-    }
-    player.setAttribute("order", "list");
-    player.setAttribute("list-max-height", "calc(100vh - 169px)");
-    const unavailable = () => {
-      status.textContent = "站内暂时无法加载，请在 QQ 音乐收听。";
+    const host = document.getElementById("qq-embed");
+    if (!host || host.dataset.bound) return;
+    host.dataset.bound = "true";
+    const wide = matchMedia("(min-width: 1080px) and (pointer: fine)");
+    const update = () => {
+      if (!wide.matches) return host.replaceChildren();
+      if (host.firstElementChild) return;
+      const frame = document.createElement("iframe");
+      frame.title = "xiao 的 QQ 音乐歌单";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = document.getElementById("qq-open").href;
+      host.appendChild(frame);
     };
-    player.addEventListener("playlist-error", unavailable, {once:true});
-    const timeout = setTimeout(() => {
-      if (panel.isConnected && !player.aplayer) unavailable();
-    }, 10000);
-    const observe = new MutationObserver(() => {
-      if (!player.aplayer) return;
-      clearTimeout(timeout);
-      observe.disconnect();
-      panel.classList.add("playlist-ready");
-      anzhiyu.addEventListenerMusic();
-      anzhiyu.changeMusicBg();
-      if (nav.aplayer && !nav.aplayer.audio.paused) nav.aplayer.pause();
-    });
-    observe.observe(player, {childList:true, subtree:true});
-    document.addEventListener("pjax:send", () => {
-      clearTimeout(timeout);
-      observe.disconnect();
-    }, {once:true});
-    host.appendChild(player);
-  },
-  //隐藏今日推荐
-  hideTodayCard: function () {
-    if (document.getElementById("todayCard")) {
-      document.getElementById("todayCard").classList.add("hide");
-      const topGroup = document.querySelector(".topGroup");
-      const recentPostItems = topGroup.querySelectorAll(".recent-post-item");
-      recentPostItems.forEach(item => {
-        item.style.display = "flex";
-      });
-    }
-  },
-
-  // 监听音乐背景改变
-  addEventListenerMusic: function () {
-    const anMusicPage = document.getElementById("anMusic-page");
-    const aplayerIconMenu = anMusicPage.querySelector(".aplayer-info .aplayer-time .aplayer-icon-menu");
-    const anMusicBtnGetSong = anMusicPage.querySelector("#anMusicBtnGetSong");
-    const metingAplayer = anMusicPage.querySelector("meting-js").aplayer;
-    //初始化音量
-    metingAplayer.volume(0.8, true);
-    metingAplayer.on("loadeddata", function () {
-      anzhiyu.changeMusicBg();
-    });
-
-    aplayerIconMenu?.addEventListener("click", function () {
-      document.getElementById("menu-mask").style.display = "block";
-      document.getElementById("menu-mask").style.animation = "0.5s ease 0s 1 normal none running to_show";
-      anMusicPage.querySelector(".aplayer.aplayer-withlist .aplayer-list").style.opacity = "1";
-    });
-
-    function anMusicPageMenuAask() {
-      if (window.location.pathname != "/music/") {
-        document.getElementById("menu-mask").removeEventListener("click", anMusicPageMenuAask);
-        return;
-      }
-
-      anMusicPage.querySelector(".aplayer-list").classList.remove("aplayer-list-hide");
-    }
-
-    document.getElementById("menu-mask").addEventListener("click", anMusicPageMenuAask);
-
-    anMusicBtnGetSong.addEventListener("click", () => {
-      const count = metingAplayer.list.audios.length;
-      if (count) metingAplayer.list.switch(Math.floor(Math.random() * count));
-    });
-    const controller = new AbortController();
-    document.addEventListener("pjax:send", () => {
-      controller.abort();
-      document.getElementById("menu-mask")?.removeEventListener("click", anMusicPageMenuAask);
-    }, {once:true});
-
-    // 监听键盘事件
-    //空格控制音乐
-    document.addEventListener("keydown", function (event) {
-      //暂停开启音乐
-      if (event.code === "Space") {
-        event.preventDefault();
-        metingAplayer.toggle();
-      }
-      //切换下一曲
-      if (event.keyCode === 39) {
-        event.preventDefault();
-        metingAplayer.skipForward();
-      }
-      //切换上一曲
-      if (event.keyCode === 37) {
-        event.preventDefault();
-        metingAplayer.skipBack();
-      }
-      //增加音量
-      if (event.keyCode === 38) {
-        if (musicVolume <= 1) {
-          musicVolume += 0.1;
-          metingAplayer.volume(musicVolume, true);
-        }
-      }
-      //减小音量
-      if (event.keyCode === 40) {
-        if (musicVolume >= 0) {
-          musicVolume += -0.1;
-          metingAplayer.volume(musicVolume, true);
-        }
-      }
-    }, {signal: controller.signal});
+    update();
+    wide.addEventListener("change", update);
+    document.addEventListener("pjax:send", () => wide.removeEventListener("change", update), {once:true});
   },
   // 控制台音乐列表监听
   addEventListenerConsoleMusicList: function () {
