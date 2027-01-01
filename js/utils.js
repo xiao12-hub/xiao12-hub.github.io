@@ -651,14 +651,14 @@ const anzhiyu = {
       const until = Date.now() + 12000;
       const failed = () => {
         window.waitingForPlayer = false;
-        anzhiyu.snackbarShow("歌单暂时不可用，请稍后再试");
+        anzhiyu.snackbarShow("歌单暂时不可用，可在音乐馆打开 QQ 音乐");
       };
       const ready = () => {
         if (document.querySelector("#nav-music meting-js")?.aplayer) {
           window.waitingForPlayer = false;
           return anzhiyu.musicToggle(changePaly);
         }
-        if (Date.now() > until) return failed();
+        if (Date.now() > until || document.querySelector("#nav-music meting-js")?.dataset.failed) return failed();
         setTimeout(ready, 150);
       };
       window.loadMusicPlayer().then(ready, failed);
@@ -761,124 +761,49 @@ const anzhiyu = {
   hideLoading: function () {
     document.getElementById("loading-box").classList.add("loaded");
   },
-  // 将音乐缓存播放
-  cacheAndPlayMusic() {
-    let data = localStorage.getItem("musicData");
-    if (data) {
-      data = JSON.parse(data);
-      const currentTime = new Date().getTime();
-      if (currentTime - data.timestamp < 24 * 60 * 60 * 1000) {
-        // 如果缓存的数据没有过期，直接使用
-        anzhiyu.playMusic(data.songs);
-        return;
-      }
-    }
-
-    // 否则重新从服务器获取数据
-    fetch("/json/music.json")
-      .then(response => response.json())
-      .then(songs => {
-        const cacheData = {
-          timestamp: new Date().getTime(),
-          songs: songs,
-        };
-        localStorage.setItem("musicData", JSON.stringify(cacheData));
-        anzhiyu.playMusic(songs);
-      });
+  // 音乐背景与播放器事件
+  changeMusicBg: function () {
+    const cover = document.querySelector("#anMusic-page .aplayer-pic");
+    const background = document.getElementById("an_music_bg");
+    if (cover && background) background.style.backgroundImage = cover.style.backgroundImage;
   },
-  // 播放音乐
-  playMusic(songs) {
-    const anMusicPage = document.getElementById("anMusic-page");
-    const metingAplayer = anMusicPage.querySelector("meting-js").aplayer;
-    const randomIndex = Math.floor(Math.random() * songs.length);
-    const randomSong = songs[randomIndex];
-    const allAudios = metingAplayer.list.audios;
-    if (!selectRandomSong.includes(randomSong.name)) {
-      // 如果随机到的歌曲已经未被随机到过，就添加进metingAplayer.list
-      metingAplayer.list.add([randomSong]);
-      // 播放最后一首(因为是添加到了最后)
-      metingAplayer.list.switch(allAudios.length);
-      // 添加到已被随机的歌曲列表
-      selectRandomSong.push(randomSong.name);
-    } else {
-      // 随机到的歌曲已经在播放列表中了
-      // 直接继续随机直到随机到没有随机过的歌曲，如果全部随机过了就切换到对应的歌曲播放即可
-      let songFound = false;
-      while (!songFound) {
-        const newRandomIndex = Math.floor(Math.random() * songs.length);
-        const newRandomSong = songs[newRandomIndex];
-        if (!selectRandomSong.includes(newRandomSong.name)) {
-          metingAplayer.list.add([newRandomSong]);
-          metingAplayer.list.switch(allAudios.length);
-          selectRandomSong.push(newRandomSong.name);
-          songFound = true;
-        }
-        // 如果全部歌曲都已被随机过，跳出循环
-        if (selectRandomSong.length === songs.length) {
-          break;
-        }
-      }
-      if (!songFound) {
-        // 如果全部歌曲都已被随机过，切换到对应的歌曲播放
-        const palyMusicIndex = allAudios.findIndex(song => song.name === randomSong.name);
-        if (palyMusicIndex != -1) metingAplayer.list.switch(palyMusicIndex);
-      }
-    }
-
-    console.info("已随机歌曲：", selectRandomSong, "本次随机歌曲：", randomSong.name);
-  },
-  // 音乐节目切换背景
-  changeMusicBg: function (isChangeBg = true) {
-    const anMusicBg = document.getElementById("an_music_bg");
-
-    if (isChangeBg) {
-      // player listswitch 会进入此处
-      const musiccover = document.querySelector("#anMusic-page .aplayer-pic");
-      anMusicBg.style.backgroundImage = musiccover.style.backgroundImage;
-    } else {
-      // 第一次进入，绑定事件，改背景
-      const started = Date.now();
-      let timer = setInterval(() => {
-        if (!anMusicBg?.isConnected || Date.now() - started > 20000) return clearInterval(timer);
-        const musiccover = document.querySelector("#anMusic-page .aplayer-pic");
-        // 确保player加载完成
-        if (musiccover) {
-          clearInterval(timer);
-          // 绑定事件
-          anzhiyu.addEventListenerMusic();
-          // 确保第一次能够正确替换背景
-          anzhiyu.changeMusicBg();
-
-          // 暂停nav的音乐
-          if (
-            document.querySelector("#nav-music meting-js").aplayer &&
-            !document.querySelector("#nav-music meting-js").aplayer.audio.paused
-          ) {
-            anzhiyu.musicToggle();
-          }
-        }
-      }, 100);
-    }
-  },
-  // 获取自定义播放列表
+  // Music page and navbar share one source of truth.
   getCustomPlayList: function () {
-    if (!window.location.pathname.startsWith("/music/")) {
-      return;
-    }
-    const urlParams = new URLSearchParams(window.location.search);
-    const userId = "8152976493";
-    const userServer = "netease";
-    const anMusicPageMeting = document.getElementById("anMusic-page-meting");
+    const panel = document.getElementById("anMusic-page");
+    if (!panel) return;
+    const nav = document.querySelector("#nav-music meting-js");
+    const host = panel.querySelector("#anMusic-page-meting");
+    const status = panel.querySelector("#playlist-status");
+    panel.querySelector("#anMusicRefreshBtn").onclick = () => location.reload();
+    if (!nav || host.firstElementChild) return;
     const player = document.createElement("meting-js");
-    const attributes = {
-      id: urlParams.get("id") || userId,
-      server: urlParams.get("server") || userServer,
-      type: "playlist", mutex: "true", preload: "none",
-      theme: "var(--anzhiyu-main)", order: "list", "list-max-height": "calc(100vh - 169px)!important"
+    for (const key of ["id", "server", "type", "mutex", "preload", "theme", "volume"]) {
+      if (nav.hasAttribute(key)) player.setAttribute(key, nav.getAttribute(key));
+    }
+    player.setAttribute("order", "list");
+    player.setAttribute("list-max-height", "calc(100vh - 169px)");
+    const unavailable = () => {
+      status.textContent = "站内暂时无法加载，请在 QQ 音乐收听。";
     };
-    for (const [key, value] of Object.entries(attributes)) player.setAttribute(key, value);
-    anMusicPageMeting.replaceChildren(player);
-    anzhiyu.changeMusicBg(false);
+    player.addEventListener("playlist-error", unavailable, {once:true});
+    const timeout = setTimeout(() => {
+      if (panel.isConnected && !player.aplayer) unavailable();
+    }, 10000);
+    const observe = new MutationObserver(() => {
+      if (!player.aplayer) return;
+      clearTimeout(timeout);
+      observe.disconnect();
+      panel.classList.add("playlist-ready");
+      anzhiyu.addEventListenerMusic();
+      anzhiyu.changeMusicBg();
+      if (nav.aplayer && !nav.aplayer.audio.paused) nav.aplayer.pause();
+    });
+    observe.observe(player, {childList:true, subtree:true});
+    document.addEventListener("pjax:send", () => {
+      clearTimeout(timeout);
+      observe.disconnect();
+    }, {once:true});
+    host.appendChild(player);
   },
   //隐藏今日推荐
   hideTodayCard: function () {
@@ -897,8 +822,6 @@ const anzhiyu = {
     const anMusicPage = document.getElementById("anMusic-page");
     const aplayerIconMenu = anMusicPage.querySelector(".aplayer-info .aplayer-time .aplayer-icon-menu");
     const anMusicBtnGetSong = anMusicPage.querySelector("#anMusicBtnGetSong");
-    const anMusicRefreshBtn = anMusicPage.querySelector("#anMusicRefreshBtn");
-    const anMusicSwitchingBtn = anMusicPage.querySelector("#anMusicSwitching");
     const metingAplayer = anMusicPage.querySelector("meting-js").aplayer;
     //初始化音量
     metingAplayer.volume(0.8, true);
@@ -906,7 +829,7 @@ const anzhiyu = {
       anzhiyu.changeMusicBg();
     });
 
-    aplayerIconMenu.addEventListener("click", function () {
+    aplayerIconMenu?.addEventListener("click", function () {
       document.getElementById("menu-mask").style.display = "block";
       document.getElementById("menu-mask").style.animation = "0.5s ease 0s 1 normal none running to_show";
       anMusicPage.querySelector(".aplayer.aplayer-withlist .aplayer-list").style.opacity = "1";
@@ -923,31 +846,15 @@ const anzhiyu = {
 
     document.getElementById("menu-mask").addEventListener("click", anMusicPageMenuAask);
 
-    // 监听增加单曲按钮
     anMusicBtnGetSong.addEventListener("click", () => {
-      if (changeMusicListFlag) {
-        const anMusicPage = document.getElementById("anMusic-page");
-        const metingAplayer = anMusicPage.querySelector("meting-js").aplayer;
-        const allAudios = metingAplayer.list.audios;
-        const randomIndex = Math.floor(Math.random() * allAudios.length);
-        // 随机播放一首
-        metingAplayer.list.switch(randomIndex);
-      } else {
-        anzhiyu.cacheAndPlayMusic();
-      }
+      const count = metingAplayer.list.audios.length;
+      if (count) metingAplayer.list.switch(Math.floor(Math.random() * count));
     });
-    anMusicRefreshBtn.addEventListener("click", () => {
-      localStorage.removeItem("musicData");
-      anzhiyu.snackbarShow("已移除相关缓存歌曲");
-    });
-    anMusicSwitchingBtn.addEventListener("click", () => {
-      anzhiyu.changeMusicList();
-    });
-
-    // 默认加载的歌单
-    if (GLOBAL_CONFIG.music_page_default === "custom") {
-      anzhiyu.changeMusicList();
-    }
+    const controller = new AbortController();
+    document.addEventListener("pjax:send", () => {
+      controller.abort();
+      document.getElementById("menu-mask")?.removeEventListener("click", anMusicPageMenuAask);
+    }, {once:true});
 
     // 监听键盘事件
     //空格控制音乐
@@ -981,51 +888,19 @@ const anzhiyu = {
           metingAplayer.volume(musicVolume, true);
         }
       }
-    });
-  },
-  // 切换歌单
-  changeMusicList: async function () {
-    const anMusicPage = document.getElementById("anMusic-page");
-    const metingAplayer = anMusicPage.querySelector("meting-js").aplayer;
-    const currentTime = new Date().getTime();
-    const cacheData = JSON.parse(localStorage.getItem("musicData")) || { timestamp: 0 };
-    let songs = [];
-
-    if (changeMusicListFlag) {
-      songs = defaultPlayMusicList;
-    } else {
-      // 保存当前默认播放列表，以使下次可以切换回来
-      defaultPlayMusicList = metingAplayer.list.audios;
-      // 如果缓存的数据没有过期，直接使用
-      if (currentTime - cacheData.timestamp < 24 * 60 * 60 * 1000) {
-        songs = cacheData.songs;
-      } else {
-        // 否则重新从服务器获取数据
-        const response = await fetch("/json/music.json");
-        songs = await response.json();
-        cacheData.timestamp = currentTime;
-        cacheData.songs = songs;
-        localStorage.setItem("musicData", JSON.stringify(cacheData));
-      }
-    }
-
-    // 清除当前播放列表并添加新的歌曲
-    metingAplayer.list.clear();
-    metingAplayer.list.add(songs);
-
-    // 切换标志位
-    changeMusicListFlag = !changeMusicListFlag;
+    }, {signal: controller.signal});
   },
   // 控制台音乐列表监听
   addEventListenerConsoleMusicList: function () {
     const navMusic = document.getElementById("nav-music");
-    if (!navMusic) return;
+    if (!navMusic || navMusic.dataset.bound) return;
+    navMusic.dataset.bound = "true";
     navMusic.addEventListener("click", e => {
       const aplayerList = navMusic.querySelector(".aplayer-list");
       const listBtn = navMusic.querySelector(
         "div.aplayer-info > div.aplayer-controller > div.aplayer-time.aplayer-time-narrow > button.aplayer-icon.aplayer-icon-menu svg"
       );
-      if (e.target != listBtn && aplayerList.classList.contains("aplayer-list-hide")) {
+      if (e.target != listBtn && aplayerList?.classList.contains("aplayer-list-hide")) {
         aplayerList.classList.remove("aplayer-list-hide");
       }
     });

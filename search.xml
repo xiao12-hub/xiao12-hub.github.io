@@ -81,6 +81,28 @@
     
     
     <entry>
+      <title>分类</title>
+      <link href="/categories/index.html"/>
+      <url>/categories/index.html</url>
+      
+        <content type="html"><![CDATA[]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title></title>
+      <link href="/css/site.css"/>
+      <url>/css/site.css</url>
+      
+        <content type="html"><![CDATA[html[data-theme="dark"] { color-scheme: dark; background: #17181c; }html[data-theme="light"] { color-scheme: light; }#album .album-empty { text-align:center; padding: 3.5rem 1rem; background:var(--anzhiyu-card-bg); border:var(--style-border); border-radius:16px; margin:1rem auto; color:var(--anzhiyu-secondtext); }#album .album-empty i { font-size:2rem; color:var(--anzhiyu-main); }#album .album-empty p { margin:.5rem 0 0; }#album .album.single { text-shadow:0 2px 10px #151d4144; }#article-container img { max-width:100%; }@media (max-width:768px), (prefers-reduced-motion:reduce) {  #universe { display:none!important; }  .wow { visibility:visible!important; animation:none!important; }}img[src^="/img/skills/"] { filter:brightness(0) invert(1); }.author-content .xiao-game, .author-content .xiao-piano {  min-height:300px; background-size:cover; background-position:center; color:white;  box-shadow:inset 0 90px 100px -35px #080d1bcc; text-shadow:0 2px 8px #0009;}.author-content .xiao-game { width:59%; }.author-content .xiao-piano { width:39%; }.author-content .like-technology, .author-content .like-music { text-shadow:0 2px 6px #000; box-shadow:inset 0 100px 110px -42px #000b; }@media(max-width:768px) {  .author-content .xiao-game, .author-content .xiao-piano { width:100%; min-height:230px; }}#sidebar .xiao-links {display:flex; gap:10px; margin:12px 0}#sidebar .xiao-links a {flex:1; text-align:center; background:var(--anzhiyu-secondbg); padding:9px 0; border-radius:10px; font-size:14px}.xiao-links i {margin-right:6px}#anMusicFallback {width:min(88vw,760px); margin:clamp(45px,14vh,160px) auto 0; display:flex; align-items:center; gap:5%; border-radius:22px; overflow:hidden; background:#211d1d; color:#fff;}#anMusicFallback img {width:46%; height:360px; object-fit:cover; margin:0}#anMusicFallback h1 {color:white; margin:8px 0; font-size:clamp(24px,3vw,40px)}#anMusicFallback small {letter-spacing:.16em;color:#ecbf91}#anMusicFallback p {color:#ede0d2; margin:0 0 22px}#anMusicFallback a {display:inline-block; background:#ffd6a9; color:#20170c; padding:9px 19px; border-radius:40px; font-weight:bold}#playlist-status {display:block; color:#cbc4c3; font-size:13px; margin-top:14px}#anMusic-page.playlist-ready #anMusicFallback,#anMusic-page:not(.playlist-ready) #anMusicBtnGetSong,#anMusic-page:not(.playlist-ready) #anMusicSwitching {display:none}#anMusic-page:not(.playlist-ready) #anMusicRefreshBtn {bottom:30px;right:22px}@media(max-width:768px){  #anMusicFallback {flex-direction:column; margin-top:1.5rem}  #anMusicFallback img {width:100%;height:28vh}  #anMusicFallback .playlist-copy {padding:20px;text-align:center}  #anMusic-page.playlist-ready #anMusicSwitching {right:140px;bottom:150px}}]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>闲言碎语</title>
       <link href="/essay/index.html"/>
       <url>/essay/index.html</url>
@@ -95,28 +117,6 @@
       <title>相册集</title>
       <link href="/album/index.html"/>
       <url>/album/index.html</url>
-      
-        <content type="html"><![CDATA[]]></content>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>分类</title>
-      <link href="/categories/index.html"/>
-      <url>/categories/index.html</url>
-      
-        <content type="html"><![CDATA[]]></content>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title>标签</title>
-      <link href="/tags/index.html"/>
-      <url>/tags/index.html</url>
       
         <content type="html"><![CDATA[]]></content>
       
@@ -147,28 +147,6 @@
     
     
     <entry>
-      <title></title>
-      <link href="/json/music.json"/>
-      <url>/json/music.json</url>
-      
-        <content type="html"><![CDATA[[{"name":"青花瓷","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.4/青花瓷/青花瓷.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002eFUFm2XYZ7z_2.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.4/青花瓷/青花瓷.lrc"},{"name":"稻香","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.1/周杰伦/稻香/稻香.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002Neh8l0uciQZ_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.1/周杰伦/稻香/稻香.lrc"},{"name":"晴天","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/晴天/晴天.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000000MkMni19ClKG_3.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/晴天/晴天.lrc"},{"name":"七里香","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/七里香/七里香.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000003DFRzD192KKD_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/七里香/七里香.lrc"},{"name":"花海","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/花海/花海.flac","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002Neh8l0uciQZ_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/花海/花海.lrc"},{"name":"反方向的钟","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/反方向的钟/反方向的钟.flac","cover":"https://y.qq.com/music/photo_new/T002R300x300M000000f01724fd7TH_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/反方向的钟/反方向的钟.lrc"},{"name":"兰亭序","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.1/周杰伦/兰亭序/兰亭序.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002Neh8l0uciQZ_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.1/周杰伦/兰亭序/兰亭序.lrc"},{"name":"说好的辛福呢","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/说好的辛福呢/说好的辛福呢.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002Neh8l0uciQZ_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/说好的辛福呢/说好的幸福呢.lrc"},{"name":"等你下课 (with 杨瑞代)","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.1/周杰伦/等你下课/等你下课.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000003bSL0v4bpKAx_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.1/周杰伦/等你下课/等你下课.lrc"},{"name":"我落泪情绪零碎","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/我落泪情绪零碎/我落泪情绪零碎.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000000bviBl4FjTpO_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/我落泪情绪零碎/我落泪情绪零碎.lrc"},{"name":"听妈妈的话","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/听妈妈的话/听妈妈的话.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002jLGWe16Tf1H_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.2/听妈妈的话/听妈妈的话.lrc"},{"name":"明明就","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/明明就/明明就.flac","cover":"https://y.qq.com/music/photo_new/T002R300x300M000003Ow85E3pnoqi_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/明明就/明明就.lrc"},{"name":"我是如此相信","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/我是如此相信/我是如此相信.flac","cover":"https://y.qq.com/music/photo_new/T002R300x300M000001hGx1Z0so1YX_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music-jay@1.0.1/我是如此相信/我是如此相信.lrc"},{"name":"发如雪","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.3/发如雪/发如雪.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M0000024bjiL2aocxT_3.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.3/发如雪/发如雪.lrc"},{"name":"以父之名","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.3/以父之名/以父之名.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000000MkMni19ClKG_3.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.3/以父之名/以父之名.lrc"},{"name":"园游会","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.3/园游会/园游会.flac","cover":"https://y.qq.com/music/photo_new/T002R300x300M000003DFRzD192KKD_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.3/园游会/园游会.lrc"},{"name":"本草纲目","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.4/本草纲目/本草纲目.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000002jLGWe16Tf1H_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.4/本草纲目/本草纲目.lrc"},{"name":"龙卷风","artist":"周杰伦","url":"https://npm.elemecdn.com/anzhiyu-music@1.0.4/龙卷风/龙卷风.mp3","cover":"https://y.qq.com/music/photo_new/T002R300x300M000000f01724fd7TH_1.jpg?max_age=2592000","lrc":"https://npm.elemecdn.com/anzhiyu-music@1.0.4/龙卷风/龙卷风.lrc"}]]]></content>
-      
-    </entry>
-    
-    
-    
-    <entry>
-      <title></title>
-      <link href="/css/site.css"/>
-      <url>/css/site.css</url>
-      
-        <content type="html"><![CDATA[html[data-theme="dark"] { color-scheme: dark; background: #17181c; }html[data-theme="light"] { color-scheme: light; }#album .album-empty { text-align:center; padding: 3.5rem 1rem; background:var(--anzhiyu-card-bg); border:var(--style-border); border-radius:16px; margin:1rem auto; color:var(--anzhiyu-secondtext); }#album .album-empty i { font-size:2rem; color:var(--anzhiyu-main); }#album .album-empty p { margin:.5rem 0 0; }#album .album.single { text-shadow:0 2px 10px #151d4144; }#article-container img { max-width:100%; }@media (max-width:768px), (prefers-reduced-motion:reduce) {  #universe { display:none!important; }  .wow { visibility:visible!important; animation:none!important; }}]]></content>
-      
-    </entry>
-    
-    
-    
-    <entry>
       <title>友人帐</title>
       <link href="/link/index.html"/>
       <url>/link/index.html</url>
@@ -180,11 +158,22 @@
     
     
     <entry>
+      <title>标签</title>
+      <link href="/tags/index.html"/>
+      <url>/tags/index.html</url>
+      
+        <content type="html"><![CDATA[]]></content>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>隐私说明</title>
       <link href="/privacy/index.html"/>
       <url>/privacy/index.html</url>
       
-        <content type="html"><![CDATA[<h3 id="浏览与偏好"><a href="#浏览与偏好" class="headerlink" title="浏览与偏好"></a>浏览与偏好</h3><p>本站通过 Cloudflare、Vercel 和 GitHub Pages 提供页面与静态资源。这些服务在处理请求时可能接收 IP 地址、访问时间和浏览器信息。网站在浏览器本地保存显示模式等偏好，也会短暂缓存最新评论。清除本站数据即可重置这些记录。</p><h3 id="评论与留言"><a href="#评论与留言" class="headerlink" title="评论与留言"></a>评论与留言</h3><p>评论功能由 Twikoo 提供，数据存放在 MongoDB。提交的昵称、评论内容和填写的网址可能公开显示。请勿在评论中填写密码、手机号等敏感信息。若需要更正或删除留言，请在<a href="/comments/">留言板</a>提供留言所在页面及发布时间，不要公开私人联系方式。</p><h3 id="第三方服务"><a href="#第三方服务" class="headerlink" title="第三方服务"></a>第三方服务</h3><p>访问统计、头像和音乐等功能可能向相应服务发起网络请求。外部链接所指向的网站各自管理其数据。</p>]]></content>
+        <content type="html"><![CDATA[<h3 id="浏览与偏好"><a href="#浏览与偏好" class="headerlink" title="浏览与偏好"></a>浏览与偏好</h3><p>本站通过 Cloudflare、Vercel 和 GitHub Pages 提供页面与静态资源。这些服务在处理请求时可能接收 IP 地址、访问时间和浏览器信息。网站在浏览器本地保存显示模式等偏好，也会短暂缓存最新评论。清除本站数据即可重置这些记录。</p><h3 id="评论与留言"><a href="#评论与留言" class="headerlink" title="评论与留言"></a>评论与留言</h3><p>评论功能由 Twikoo 提供，数据存放在 MongoDB。提交的昵称、评论内容和填写的网址可能公开显示。请勿在评论中填写密码、手机号等敏感信息。若需要更正或删除留言，请在<a href="/comments/">留言板</a>提供留言所在页面及发布时间，不要公开私人联系方式。</p><h3 id="第三方服务"><a href="#第三方服务" class="headerlink" title="第三方服务"></a>第三方服务</h3><p>访问统计和头像功能可能向相应服务发起网络请求。由于导航栏包含播放器，浏览页面时即可能向 Meting 歌单服务请求歌单。打开音乐馆或播放歌曲时，浏览器还可能向 QQ 音乐等服务请求相关资源。外部链接所指向的网站各自管理其数据。</p>]]></content>
       
     </entry>
     
