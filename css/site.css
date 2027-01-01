@@ -40,3 +40,11 @@ img[src^="/img/skills/"] { filter:brightness(0) invert(1); }
   #qq-room img {width:100%;height:clamp(130px,29vh,270px)}
   #qq-room #qq-open {margin:0 auto 26px}
 }
+
+/* Keep white titles readable over the original project screenshots. */
+#page-header.post-bg #post-top-bg[src^="/img/posts/campus/"] {
+  filter: brightness(.53) !important;
+}
+#page-header.post-bg:has(#post-top-bg[src^="/img/posts/campus/"]) #post-info {
+  text-shadow: 0 1px 5px #101828aa;
+}

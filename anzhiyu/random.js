@@ -1,3 +1,3 @@
-var posts=["2025/08/22/hello-world/","2025/08/27/项目一Linux网络连接-0/","2025/10/03/任务1：区块链系统部署与运维/"];function toRandomPost(){
+var posts=["2024/06/13/first-cabling/","2024/07/08/helin-summer/","2025/11/26/graduation-screen/","2025/08/02/kaiwu/","2025/08/22/hello-world/","2026/09/01/machinery-dispatch/","2026/12/17/mysql-last-part/","2026/12/20/plant-disease/","2026/12/28/sichuan-crops/","2025/11/24/sichuan-echarts/","2026/11/19/vlan-trunk/","2025/10/03/任务1：区块链系统部署与运维/","2025/08/27/项目一Linux网络连接-0/"];function toRandomPost(){
     pjax.loadUrl('/'+posts[Math.floor(Math.random() * posts.length)]);
   };
