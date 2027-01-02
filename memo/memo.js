@@ -3,7 +3,6 @@
   const COOLDOWN_MS = 30000;
   const AUTO_LOCK_MS = 5 * 60 * 1000;
 
-  // Clean up previous listeners if PJAX re-mounts this page
   if (typeof window.__memoCleanup === 'function') {
     window.__memoCleanup();
   }
@@ -38,6 +37,10 @@
     const arr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return arr;
+  }
+
+  function formatDate(d) {
+    return (d || '').replace(/-/g, ' · ');
   }
 
   function setStatus(msg, kind = '') {
@@ -116,17 +119,22 @@
   }
 
   function renderTags() {
-    const tagSet = new Set(['全部']);
-    (unlockedNotes || []).forEach(n => {
-      if (n.mood) tagSet.add(n.mood);
-      (n.tags || []).forEach(t => tagSet.add(t));
+    const notes = unlockedNotes || [];
+    const filterSet = new Set(['全部']);
+    // Prefer distinct moods; include extra tags only when they don't cover every note redundantly
+    notes.forEach(n => { if (n.mood) filterSet.add(n.mood); });
+    const tagCounts = {};
+    notes.forEach(n => (n.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+    Object.entries(tagCounts).forEach(([t, cnt]) => {
+      if (cnt < notes.length || filterSet.size <= 1) filterSet.add(t);
     });
+
     tagsEl.innerHTML = '';
-    if (tagSet.size <= 1) return;
-    tagSet.forEach(tag => {
+    if (filterSet.size <= 1) return;
+    filterSet.forEach(tag => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'memo-tag-pill' + (tag === activeTag ? ' is-active' : '');
+      btn.className = 'memo-filter-tab' + (tag === activeTag ? ' is-active' : '');
       btn.textContent = tag;
       btn.addEventListener('click', () => {
         activeTag = tag;
@@ -137,84 +145,78 @@
     });
   }
 
+  function openLightbox(src, alt) {
+    const lb = document.createElement('div');
+    lb.className = 'memo-lightbox';
+    const big = document.createElement('img');
+    big.src = src;
+    big.alt = alt || '';
+    lb.appendChild(big);
+    lb.addEventListener('click', () => lb.remove());
+    document.body.appendChild(lb);
+  }
+
   function renderList() {
     const kw = (searchEl.value || '').trim().toLowerCase();
     const filtered = (unlockedNotes || []).filter(n => {
       const matchTag = activeTag === '全部' || n.mood === activeTag || (n.tags || []).includes(activeTag);
       if (!matchTag) return false;
       if (!kw) return true;
-      return (n.title + ' ' + n.excerpt + ' ' + (n.tags || []).join(' ')).toLowerCase().includes(kw);
+      return (n.title + ' ' + n.excerpt + ' ' + (n.mood || '') + ' ' + (n.tags || []).join(' ')).toLowerCase().includes(kw);
     });
 
     listEl.innerHTML = '';
     if (!filtered.length) {
       const empty = document.createElement('div');
       empty.className = 'memo-empty';
-      empty.textContent = '暂无匹配的记录';
+      empty.textContent = '没有找到符合的片段';
       listEl.appendChild(empty);
       return;
     }
 
-    filtered.forEach((n, idx) => {
-      const card = document.createElement('article');
-      card.className = 'memo-card' + (idx === 0 ? ' is-open' : '');
+    filtered.forEach(n => {
+      const entry = document.createElement('article');
+      entry.className = 'memo-entry';
 
-      const head = document.createElement('button');
-      head.type = 'button';
-      head.className = 'memo-card-head';
-      head.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+      const railDot = document.createElement('span');
+      railDot.className = 'memo-rail-dot';
+      railDot.setAttribute('aria-hidden', 'true');
 
-      const titleWrap = document.createElement('div');
-      titleWrap.className = 'memo-card-title-wrap';
-      const h3 = document.createElement('h3');
-      h3.className = 'memo-card-title';
-      h3.textContent = n.title;
-      const meta = document.createElement('div');
-      meta.className = 'memo-card-meta';
-      const parts = [n.date];
-      if (n.mood) parts.push('心情 · ' + n.mood);
-      (n.tags || []).forEach(t => parts.push('#' + t));
-      parts.filter(Boolean).forEach(text => {
-        const sp = document.createElement('span');
-        sp.className = 'memo-meta-item';
-        sp.textContent = text;
-        meta.appendChild(sp);
-      });
-      titleWrap.appendChild(h3);
-      titleWrap.appendChild(meta);
+      const sheet = document.createElement('div');
+      sheet.className = 'memo-sheet';
 
-      const caret = document.createElement('span');
-      caret.className = 'memo-card-caret';
-      caret.textContent = idx === 0 ? '收起' : '展开';
+      const topRow = document.createElement('div');
+      topRow.className = 'memo-entry-top';
 
-      head.appendChild(titleWrap);
-      head.appendChild(caret);
+      const timeEl = document.createElement('time');
+      timeEl.className = 'memo-entry-date';
+      timeEl.textContent = formatDate(n.date);
+      topRow.appendChild(timeEl);
+
+      if (n.mood) {
+        const moodEl = document.createElement('span');
+        moodEl.className = 'memo-entry-mood';
+        moodEl.textContent = n.mood;
+        topRow.appendChild(moodEl);
+      }
+
+      const h2 = document.createElement('h2');
+      h2.className = 'memo-entry-title';
+      h2.textContent = n.title;
 
       const body = document.createElement('div');
-      body.className = 'memo-card-body';
+      body.className = 'memo-entry-body';
       body.innerHTML = n.html;
       body.querySelectorAll('.memo-figure img').forEach(img => {
-        img.addEventListener('click', () => {
-          const lb = document.createElement('div');
-          lb.className = 'memo-lightbox';
-          const big = document.createElement('img');
-          big.src = img.src;
-          big.alt = img.alt || '';
-          lb.appendChild(big);
-          lb.addEventListener('click', () => lb.remove());
-          document.body.appendChild(lb);
-        });
+        img.addEventListener('click', () => openLightbox(img.src, img.alt));
       });
 
-      head.addEventListener('click', () => {
-        const open = card.classList.toggle('is-open');
-        head.setAttribute('aria-expanded', open ? 'true' : 'false');
-        caret.textContent = open ? '收起' : '展开';
-      });
-
-      card.appendChild(head);
-      card.appendChild(body);
-      listEl.appendChild(card);
+      sheet.appendChild(topRow);
+      sheet.appendChild(h2);
+      sheet.appendChild(body);
+      entry.appendChild(railDot);
+      entry.appendChild(sheet);
+      listEl.appendChild(entry);
     });
   }
 
@@ -232,7 +234,7 @@
       unlockedNotes = Array.isArray(payload.notes) ? payload.notes : [];
       failCount = 0;
       digits = '';
-      metaEl.textContent = `共 ${unlockedNotes.length} 篇`;
+      metaEl.textContent = `${unlockedNotes.length} 篇`;
       lockEl.hidden = true;
       readerEl.hidden = false;
       setStatus('');
