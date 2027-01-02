@@ -31,6 +31,36 @@
   let cooldownTimer = null;
   let hiddenSince = 0;
   let cachedBundle = null;
+  let lastCols = 0;
+
+  function getColumnCount() {
+    const w = window.innerWidth || 1200;
+    if (w >= 1024) return 3;
+    if (w >= 640) return 2;
+    return 1;
+  }
+
+  function createClockIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '12');
+    svg.setAttribute('height', '12');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '12');
+    c.setAttribute('cy', '12');
+    c.setAttribute('r', '9');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M12 7v5l3 2');
+    svg.appendChild(c);
+    svg.appendChild(p);
+    return svg;
+  }
 
   function b64ToBytes(b64) {
     const bin = atob(b64);
@@ -174,49 +204,66 @@
       return;
     }
 
-    filtered.forEach(n => {
-      const entry = document.createElement('article');
-      entry.className = 'memo-entry';
+    const cols = getColumnCount();
+    lastCols = cols;
+    const colEls = [];
+    const colWeights = [];
+    for (let i = 0; i < cols; i++) {
+      const col = document.createElement('div');
+      col.className = 'memo-col';
+      listEl.appendChild(col);
+      colEls.push(col);
+      colWeights.push(0);
+    }
 
-      const railDot = document.createElement('span');
-      railDot.className = 'memo-rail-dot';
-      railDot.setAttribute('aria-hidden', 'true');
-
-      const sheet = document.createElement('div');
-      sheet.className = 'memo-sheet';
-
-      const topRow = document.createElement('div');
-      topRow.className = 'memo-entry-top';
-
-      const timeEl = document.createElement('time');
-      timeEl.className = 'memo-entry-date';
-      timeEl.textContent = formatDate(n.date);
-      topRow.appendChild(timeEl);
-
-      if (n.mood) {
-        const moodEl = document.createElement('span');
-        moodEl.className = 'memo-entry-mood';
-        moodEl.textContent = n.mood;
-        topRow.appendChild(moodEl);
-      }
+    filtered.forEach((n, idx) => {
+      const card = document.createElement('article');
+      card.className = 'memo-card';
 
       const h2 = document.createElement('h2');
-      h2.className = 'memo-entry-title';
+      h2.className = 'memo-card-title';
       h2.textContent = n.title;
 
       const body = document.createElement('div');
-      body.className = 'memo-entry-body';
+      body.className = 'memo-card-body';
       body.innerHTML = n.html;
+      const hasImg = body.querySelectorAll('.memo-figure img').length > 0;
       body.querySelectorAll('.memo-figure img').forEach(img => {
         img.addEventListener('click', () => openLightbox(img.src, img.alt));
       });
 
-      sheet.appendChild(topRow);
-      sheet.appendChild(h2);
-      sheet.appendChild(body);
-      entry.appendChild(railDot);
-      entry.appendChild(sheet);
-      listEl.appendChild(entry);
+      const footer = document.createElement('footer');
+      footer.className = 'memo-card-footer';
+
+      const timeEl = document.createElement('time');
+      timeEl.className = 'memo-card-date';
+      timeEl.appendChild(createClockIcon());
+      const timeText = document.createElement('span');
+      timeText.textContent = formatDate(n.date);
+      timeEl.appendChild(timeText);
+      footer.appendChild(timeEl);
+
+      if (n.mood) {
+        const moodEl = document.createElement('span');
+        moodEl.className = 'memo-card-mood';
+        moodEl.textContent = n.mood;
+        footer.appendChild(moodEl);
+      }
+
+      card.appendChild(h2);
+      card.appendChild(body);
+      card.appendChild(footer);
+
+      let targetCol = idx;
+      if (idx >= cols) {
+        targetCol = 0;
+        for (let c = 1; c < cols; c++) {
+          if (colWeights[c] < colWeights[targetCol]) targetCol = c;
+        }
+      }
+      colEls[targetCol].appendChild(card);
+      const est = 120 + Math.ceil(((n.excerpt || '').length || 30) / 22) * 26 + (hasImg ? 250 : 0);
+      colWeights[targetCol] += est;
     });
   }
 
@@ -315,12 +362,19 @@
     if (unlockedNotes) lockNow();
   };
 
+  const onResize = () => {
+    if (!unlockedNotes) return;
+    const cols = getColumnCount();
+    if (cols !== lastCols) renderList();
+  };
+
   padEl.addEventListener('click', onPadClick);
   document.addEventListener('keydown', onKeyDown);
   searchEl.addEventListener('input', renderList);
   relockBtn.addEventListener('click', () => lockNow('已重新锁定'));
   document.addEventListener('visibilitychange', onVisibility);
   document.addEventListener('pjax:send', onPjaxSend);
+  window.addEventListener('resize', onResize);
 
   window.__memoCleanup = () => {
     clearInterval(cooldownTimer);
@@ -329,6 +383,7 @@
     searchEl.removeEventListener('input', renderList);
     document.removeEventListener('visibilitychange', onVisibility);
     document.removeEventListener('pjax:send', onPjaxSend);
+    window.removeEventListener('resize', onResize);
     unlockedNotes = null;
   };
 
