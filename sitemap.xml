@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://chenglx.kdns.fr/album/new-year-2027/index.html</loc>
+    
+    <lastmod>2027-01-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://chenglx.kdns.fr/memo/index.html</loc>
     
     <lastmod>2027-01-01</lastmod>
@@ -247,7 +256,7 @@
 
   <url>
     <loc>https://chenglx.kdns.fr/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -255,161 +264,161 @@
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E7%BB%BC%E5%90%88%E5%B8%83%E7%BA%BF/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/Docker/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/WSL2/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E5%8C%BA%E5%9D%97%E9%93%BE/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E6%95%99%E7%A8%8B/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E4%B8%89%E4%B8%8B%E4%B9%A1/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/Hexo/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/Flask/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/MySQL/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E4%BA%8B%E5%8A%A1/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E7%B4%A2%E5%BC%95%E4%BC%98%E5%8C%96/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/ResNet18/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/Python/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/pandas/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/matplotlib/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/PyTorch/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/CNN/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/ECharts/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/VLAN/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/tags/Linux/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
@@ -418,28 +427,28 @@
   
   <url>
     <loc>https://chenglx.kdns.fr/categories/%E7%BD%91%E7%BB%9C%E4%B8%8E%E8%BF%90%E7%BB%B4/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/categories/%E9%A1%B9%E7%9B%AE%E5%BC%80%E5%8F%91/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/categories/%E5%AE%9E%E8%B7%B5%E9%9A%8F%E7%AC%94/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
     <loc>https://chenglx.kdns.fr/categories/AI%E4%B8%8E%E6%95%B0%E6%8D%AE/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
