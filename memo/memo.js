@@ -193,6 +193,18 @@
       const body = document.createElement('div');
       body.className = 'memo-card-body';
       body.innerHTML = n.html;
+      body.querySelectorAll('.memo-figure img').forEach(img => {
+        img.addEventListener('click', () => {
+          const lb = document.createElement('div');
+          lb.className = 'memo-lightbox';
+          const big = document.createElement('img');
+          big.src = img.src;
+          big.alt = img.alt || '';
+          lb.appendChild(big);
+          lb.addEventListener('click', () => lb.remove());
+          document.body.appendChild(lb);
+        });
+      });
 
       head.addEventListener('click', () => {
         const open = card.classList.toggle('is-open');
