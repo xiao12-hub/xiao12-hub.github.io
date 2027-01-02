@@ -37,6 +37,48 @@ html[data-theme="dark"] #album .banner-button i,
 html[data-theme="dark"] #album_detail .banner-button i {
   color: #15171c !important;
 }
+#album_detail .album-intro-card {
+  margin: 18px 0 8px;
+  padding: 18px 22px;
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border);
+  border-radius: 14px;
+  box-shadow: var(--anzhiyu-shadow-border);
+}
+#album_detail .album-intro-text {
+  margin: 0 !important;
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--anzhiyu-fontcolor);
+}
+#album_detail .album-intro-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.82rem;
+  color: var(--anzhiyu-secondtext);
+}
+#album_detail .album-meta-item {
+  white-space: nowrap;
+}
+#album_detail .type-gallery .fj-gallery-item {
+  border-radius: 10px;
+  overflow: hidden;
+}
+#album_detail .type-gallery .fj-gallery-item img {
+  border-radius: 10px;
+  transition: transform .35s ease;
+}
+#album_detail .type-gallery .fj-gallery-item:hover img {
+  transform: scale(1.03);
+}
+@media (max-width: 768px) {
+  #album_detail .album-intro-card {
+    margin: 14px 0 6px;
+    padding: 14px 16px;
+  }
+}
 #article-container img { max-width:100%; }
 @media (max-width:768px), (prefers-reduced-motion:reduce) {
   #universe { display:none!important; }
