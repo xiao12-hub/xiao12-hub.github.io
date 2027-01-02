@@ -62,21 +62,67 @@ html[data-theme="dark"] #album_detail .banner-button i {
 #album_detail .album-meta-item {
   white-space: nowrap;
 }
-#album_detail .type-gallery .fj-gallery-item {
-  border-radius: 10px;
-  overflow: hidden;
+#album_detail .album-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 28px;
 }
-#album_detail .type-gallery .fj-gallery-item img {
-  border-radius: 10px;
+#album_detail .album-photo-card {
+  display: block;
+  padding: 9px;
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border);
+  border-radius: 14px;
+  box-shadow: var(--anzhiyu-shadow-border);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+#album_detail .album-photo-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--anzhiyu-main);
+}
+#album_detail .album-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--anzhiyu-secondbg);
+}
+#album_detail .album-photo-grid.is-square .album-photo-frame {
+  aspect-ratio: 1 / 1;
+}
+#album_detail .album-photo-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
   transition: transform .35s ease;
 }
-#album_detail .type-gallery .fj-gallery-item:hover img {
-  transform: scale(1.03);
+#album_detail .album-photo-card:hover .album-photo-frame img {
+  transform: scale(1.04);
+}
+@media (max-width: 960px) {
+  #album_detail .album-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
 }
 @media (max-width: 768px) {
   #album_detail .album-intro-card {
     margin: 14px 0 6px;
     padding: 14px 16px;
+  }
+  #album_detail .album-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 22px;
+  }
+  #album_detail .album-photo-card {
+    padding: 6px;
+    border-radius: 12px;
+  }
+  #album_detail .album-photo-frame {
+    border-radius: 7px;
   }
 }
 #article-container img { max-width:100%; }
