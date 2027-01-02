@@ -2,6 +2,24 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://chenglx.kdns.fr/album/film-fragments/index.html</loc>
+    
+    <lastmod>2027-01-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://chenglx.kdns.fr/album/jiuzhaigou-winter/index.html</loc>
+    
+    <lastmod>2027-01-02</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://chenglx.kdns.fr/album/new-year-2027/index.html</loc>
     
     <lastmod>2027-01-02</lastmod>
